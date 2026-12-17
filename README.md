@@ -1,50 +1,138 @@
-# DuoRitm — static web application
+<p align="center">
+  <a href="https://duoritm.github.io/">
+    <img src="assets/social/share-en.jpg" alt="DuoRitm — 18+ couples game" width="640">
+  </a>
+</p>
 
-HTML, CSS and vanilla JavaScript only. No build step, backend, dependencies or package manager. Open `index.html` in a browser, or upload the entire folder to any static web host. Browser local storage may behave differently when opening a local file; a normal HTTPS website is recommended for persistent session history.
+# DuoRitm
 
-## Folder structure
+**A free, consent-based 18+ game for adult couples.** Spin a random illustrated position wheel, choose your own pace, use a manual or automatic timer, and review on-device session records.
 
-- `index.html`, `en/index.html`, `ru/index.html`: three localized pages.
-- `data/positions.js`: stable IDs, categories and image paths.
-- `data/positions.az.js`, `data/positions.en.js`, `data/positions.ru.js`: localized position names and descriptions.
-- `assets/css/`: styling.
-- `assets/js/`: game, catalog and public catalog rendering.
-- `assets/images/positions/`: local non-graphic vector illustrations.
-- `assets/icons/`, `assets/social/`: icons and sharing images.
-- `LICENSE`: CC0 1.0 Universal.
+**Play now:** [duoritm.github.io](https://duoritm.github.io/)
 
-## Catalog editing
+[🇦🇿 Azərbaycan dili](https://duoritm.github.io/) · [🇬🇧 English](https://duoritm.github.io/en/) · [🇷🇺 Русский](https://duoritm.github.io/ru/)
 
-Add or remove entries in `data/positions.js`. For a new ID, provide `name` and `description` in each of the three language files, and add an illustration under `assets/images/positions/`. Image paths are relative to `assets/`. Reload the page; the game and public catalog counts update automatically. No build step is required. Do not reuse an existing stable ID for an unrelated position.
+> Intended for adults aged 18 or older. Participation must be voluntary and mutual. Either partner can pause, skip or stop at any time.
+
+## Features
+
+- Mobile-first interface with a compact timer, lower navigation, safe-area support and a fullscreen toggle on compatible browsers.
+- 101 illustrated choices at release, organized into four categories with individual selection controls.
+- Random position wheel with an animated selection and a neutral pictogram preview.
+- Manual count-up mode and automatic random-duration countdown mode (10–3600 seconds).
+- Optional 60, 90 or 120 BPM metronome and separate manual event records for each partner.
+- Local session history, duration, event timestamps and comparisons with the preceding completed session.
+- Azerbaijani, English and Russian language versions.
+- No account, external analytics integration, advertisements or payment required in the game.
+
+The catalog is a collection of modern neutral posture and comfort variations, not an exact historical Kama Sutra list. Comparisons provide information, not medical advice or a measure of relationship quality.
+
+## Technology
+
+DuoRitm is a static web application built with **HTML5, CSS3 and vanilla JavaScript**. No Python, Node.js, npm packages, database, build step or backend is required to use or publish it.
+
+- Browser localStorage for session records and preferences.
+- Web Audio API for optional original metronome beats.
+- CSS for the wheel animation and responsive interface.
+- Local SVG illustrations and PNG/JPEG branding.
+- Web App Manifest for standalone-style launching where supported by the browser.
+
+This is a web application, not a compiled APK or IPA. Local files and browser environments may handle persistent storage and standalone launching differently. Fullscreen uses the browser Fullscreen API when supported. On browsers that do not permit page fullscreen, such as some iPhone Safari versions, the app offers Add to Home Screen guidance instead.
+
+## Project structure
+
+~~~text
+├── index.html
+├── en/index.html
+├── ru/index.html
+├── assets/
+│   ├── css/
+│   ├── js/
+│   ├── icons/
+│   ├── images/positions/
+│   └── social/
+├── data/
+│   ├── positions.js
+│   ├── positions.az.js
+│   ├── positions.en.js
+│   └── positions.ru.js
+├── sitemap.xml
+├── robots.txt
+├── llms.txt
+├── manifest.webmanifest
+├── .nojekyll
+├── LICENSE
+└── README.md
+~~~
+
+## Run locally
+
+Clone or download the repository:
+
+~~~bash
+git clone https://github.com/duoritm/duoritm.github.io.git
+~~~
+
+Open **index.html** in a modern browser. A normal HTTPS/static HTTP host provides more consistent local-storage behavior than the file protocol. There is no dependency installation or compilation step.
+
+## Modify the catalog
+
+The catalog is separate from the game code.
+
+1. Add or remove an entry in **data/positions.js**.
+2. Add the matching ID to **positions.az.js**, **positions.en.js** and **positions.ru.js** with localized names and descriptions.
+3. Place its illustration in **assets/images/positions/**.
+4. Reload the page. The game and catalog counts update without a build step.
 
 Example shared entry:
 
-```js
-{"id":"p-new-001","category":"intimacy","type":"sit","variant":-1,"image":"images/positions/new-001.svg"}
-```
+~~~js
+{
+  "id": "p-new-001",
+  "category": "intimacy",
+  "type": "sit",
+  "variant": -1,
+  "image": "images/positions/new-001.svg"
+}
+~~~
 
-Add the matching key to each language dictionary, and keep the array/object syntax valid:
+Add the same key to each language dictionary:
 
-```js
-"p-new-001": {"name":"Localized name","description":"Localized neutral posture description"}
-```
+~~~js
+"p-new-001": {
+  "name": "Localized name",
+  "description": "Localized neutral posture description"
+}
+~~~
 
-## GitHub Pages
+Use a stable unique ID, valid JSON-compatible object/array syntax, and existing local image paths. Do not reuse an ID for an unrelated entry. The four category IDs are vaginal, anal, oral and intimacy.
 
-Copy the **contents** of this folder into a repository root, then select Settings → Pages → Deploy from a branch → main / (root). No workflow or build tool is required. The included .nojekyll file keeps GitHub Pages from processing the source as a Jekyll site.
+## Privacy
 
-The site has descriptive static page titles and descriptions, Open Graph/X card metadata, images, a manifest, robots.txt, structured WebApplication data and a short llms.txt. The public catalog is rendered from the language data using JavaScript, so there is no duplicate catalog HTML. Search engines that do not run JavaScript may not index individual catalog entries.
+The game code stores session records, preferences and age confirmation in the browser's local storage. It does not implement sending those records to an external server, tracking or user accounts. Browser data can be cleared, and local storage is not application-encrypted. The hosting provider's and browser's privacy policies apply separately.
 
-The final public URL is not known yet. Before sharing the published link, replace the relative og:image and twitter:image values with real absolute HTTPS image URLs for each language. Add an absolute canonical URL, og:url and reciprocal hreflang links in the three HTML heads; create sitemap.xml with those three real page URLs and add its URL to robots.txt. Do not publish fictional or placeholder hostnames. Preview displays and indexing depend on the external platforms and their content policies.
+Use the in-game settings to delete the application's local data. No cloud backup or account sync is provided.
 
-No personal author, email or profile details are included. GitHub account and commit identity are separate from these files. This package contains no Git history. Review commit identity and account settings before publishing. The app records only local browser data and uses no external analytics; local storage is not app-encrypted.
+## Hosting and discovery
 
-CC0 1.0 Universal applies to original project materials to the extent the rights holder can dedicate them.
+This repository is the GitHub Pages site for [https://duoritm.github.io/](https://duoritm.github.io/).
 
-## Qısa təlimat (AZ)
+To publish changes, push the source files to the selected publishing branch in the repository. The existing static structure and .nojekyll need no custom build workflow.
 
-ZIP-i aç və `index.html` faylını brauzerdə işə sal. GitHub Pages-də qovluğun içindəkiləri repozitoriyanın kökünə yüklə və Pages-də main / (root) seç. Python, npm, build və server tərəfdə kod tələb olunmur. Yeni mövqe üçün `data/positions.js` faylına unikal ID, üç dil faylına qarşılığı və şəkil qovluğuna illüstrasiyanı əlavə et; səhifəni yenilə. Real internet URL-i məlum olduqdan sonra sosial paylaşım və sitemap URL-lərini yuxarıdakı qaydada tamamla.
+The three localized pages include static titles and descriptions, canonical URLs, reciprocal hreflang links, Open Graph and X card metadata with hosted images, WebSite/WebPage/WebApplication structured data and an adult rating. The site also provides:
 
-## Mobile layout
+- [XML sitemap](https://duoritm.github.io/sitemap.xml)
+- [Robots file](https://duoritm.github.io/robots.txt)
+- [AI-readable project summary](https://duoritm.github.io/llms.txt)
 
-The interface is now mobile-first. The game occupies the browser's dynamic viewport, respects safe-area insets, has a lower navigation bar and a dedicated start action, larger touch targets, and a compact timer view. Informational website content remains accessible from the information dialog or below the app. The manifest supports a standalone-style launch where the browser permits it; this is not a compiled iOS/Android application, and there is no guaranteed offline installation. No data or game logic changes are required to edit the catalog.
+Search engines may use the sitemap and public text; compatible AI systems may read the optional summary. Neither indexing, search rank nor AI inclusion is guaranteed, and individual catalog entries require JavaScript rendering. Adult-content filtering and each social platform's link-preview rules apply. No fabricated ratings, publisher identity or private user data are included in the metadata.
+
+## License
+
+Original project code and materials are dedicated to the public domain to the extent possible under [CC0 1.0 Universal](LICENSE). You can copy, modify and redistribute the original materials without attribution where the dedication is legally effective. Other rights, including third-party rights, are not granted by this license.
+
+---
+
+**AZ:** DuoRitm yetkin cütlüklər üçün pulsuz mobil veb oyunudur. [Oyuna başla](https://duoritm.github.io/).
+
+**RU:** DuoRitm — бесплатная мобильная веб-игра для совершеннолетних пар. [Начать игру](https://duoritm.github.io/ru/).

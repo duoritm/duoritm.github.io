@@ -219,3 +219,14 @@ details .card {margin:9px 0}
   .wheel,button {transition:none}
 }
 body.app-modal-open {overflow:hidden}
+
+/* Fullscreen controls remain available during an active session. */
+.fullscreen-btn .ui-icon {width:21px;height:21px}
+.fullscreen-floating {position:absolute;right:16px;top:calc(10px + var(--safe-top));z-index:3}
+.app-consent {position:relative}
+.active-session .header-actions .badge {max-width:120px}
+.fullscreen-notice {position:fixed;z-index:30;left:50%;bottom:calc(16px + var(--safe-bottom));transform:translateX(-50%);width:min(calc(100% - 24px),450px);display:flex;align-items:flex-start;gap:10px;padding:14px 13px;background:#382e45;border:1px solid #efa8c555;border-radius:15px;box-shadow:0 12px 35px #0006;font-size:13px;line-height:1.4;color:var(--text)}
+.fullscreen-notice span {flex:1}
+.fullscreen-notice-close {min-height:38px;min-width:38px;padding:4px 8px;font-size:20px}
+html:fullscreen,html:-webkit-full-screen {background:var(--bg)}
+@media(max-width:365px){.app-brand img{width:32px;height:32px}.app-brand strong{font-size:20px}.header-actions{gap:6px}.header-actions .icon-btn{width:40px;min-height:40px;padding:8px}}

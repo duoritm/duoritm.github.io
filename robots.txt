@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://duoritm.github.io/sitemap.xml

@@ -1,6 +1,13 @@
 /* Read the public catalog directly from the editable language data. */
 (() => {
   'use strict';
+  // Keep direct local-file preview usable while public links use canonical paths.
+  if (location.protocol === 'file:') {
+    for (const link of document.querySelectorAll('.site-header a[href]')) {
+      const href = link.getAttribute('href');
+      if (href && href.endsWith('/')) link.setAttribute('href', href + 'index.html');
+    }
+  }
   const root = document.getElementById('public-catalog');
   const game = document.getElementById('game');
   const poses = globalThis.DR_POSES;

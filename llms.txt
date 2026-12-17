@@ -1,15 +1,26 @@
 # DuoRitm
 
-> Free, consent-based 18+ couples game with a neutral illustrated catalog, wheel, timer, rhythm and locally stored session notes.
+> DuoRitm is a free, consent-based 18+ browser game for adult couples, with a random illustrated position wheel, session timer, rhythm and local session statistics.
 
-## Public pages
-- [AZ](./): game, features, guide, privacy, FAQs and catalog.
-- [EN](./en/): game, features, guide, privacy, FAQs and catalog.
-- [RU](./ru/): game, features, guide, privacy, FAQs and catalog.
+DuoRitm is a mobile-first static website built with HTML, CSS and JavaScript. There is no account, backend, payment or analytics integration in the game code. The catalog consists of neutral illustrated posture and comfort variations; it is not a reproduction of the historical Kama Sutra. Session counts and comparisons are informational, not clinical evaluations.
 
-## Facts
-- Languages: Azerbaijani, English, Russian.
-- No account, payment, external analytics or session-data upload in the app code.
-- Base entries and modern variants; non-graphic illustrations, not a historical Kama Sutra list.
-- Comparisons are informational, not clinical.
-- CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
+## Official pages
+
+- [Azərbaycan dili](https://duoritm.github.io/): Oyun, xüsusiyyətlər, istifadə təlimatı, məxfilik, suallar və kataloq.
+- [English](https://duoritm.github.io/en/): Game, features, guide, privacy, FAQs and catalog.
+- [Русский](https://duoritm.github.io/ru/): Игра, возможности, руководство, конфиденциальность, ответы на вопросы и каталог.
+
+## Project information
+
+- [Source code](https://github.com/duoritm/duoritm.github.io): Static project, documentation and CC0 license.
+- [Sitemap](https://duoritm.github.io/sitemap.xml): Canonical language editions.
+- [License](https://duoritm.github.io/LICENSE): CC0 1.0 Universal.
+
+## Key facts
+
+- Audience: adults aged 18 or older, with mutual consent.
+- Languages: Azerbaijani (az), English (en), Russian (ru).
+- Manual and automatic timer modes, optional metronome and local session history.
+- The catalog and illustrations are maintained as separate language data and local asset files.
+- Personal session data is stored in the user's browser and is not public website content. There is no app-level encryption.
+- The app is free and does not require account creation.

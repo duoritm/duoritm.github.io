@@ -29,8 +29,13 @@ const button=(a,label,cls='',v='',disabled=false)=>`<button type="button" data-a
 const langs=()=>`<div class="row lang-cards">${['🇦🇿 AZ','🇬🇧 EN','🇷🇺 RU'].map((x,j)=>button('language',x,j===i?'selected':'',['az','en','ru'][j])).join('')}</div>`;
 const dyn=s=>s.replace(/\b(?:101|17|84)\b/g,m=>({'101':poses.length,'17':poses.filter(p=>p.variant===-1).length,'84':poses.filter(p=>p.variant!==-1).length})[m]);
 const icons={home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',insights:'<path d="M4 19V5M4 19h17M9 15l4-5 4 2 4-5"/><circle cx="21" cy="7" r="1"/>',history:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6l1.5 1.5m9.8 9.8 1.5 1.5M5.6 18.4l1.5-1.5m9.8-9.8 1.5-1.5"/><circle cx="12" cy="12" r="7"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>',play:'<path d="m9 5 11 7-11 7z"/>',sound:'<path d="M4 9v6h4l5 4V5L8 9zm12 0a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/>',mute:'<path d="M4 9v6h4l5 4V5L8 9zm12 0 5 6m0-6-5 6"/>'};
+icons.maximize='<path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/>';
+icons.minimize='<path d="M3 8h5V3M21 8h-5V3M16 21v-5h5M8 21v-5H3"/>';
 const icon=k=>'<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(icons[k]||'')+'</svg>';
-const header=()=>`<header class="app-head"><div class="row app-brand">${logo(40)}<strong>DuoRitm</strong></div><div class="row header-actions">${button('settings',icon('settings'),'icon-btn')}${button('info',icon('info'),'icon-btn')}</div></header>`;
+const fullscreenActive=()=>Boolean(document.fullscreenElement||document.webkitFullscreenElement);
+const fullscreenLabel=()=>fullscreenActive()?T('Tam ekrandan çıx','Exit fullscreen','Выйти из полноэкранного режима'):T('Tam ekran','Fullscreen','На весь экран');
+const fullscreenButton=()=>button('fullscreen',icon(fullscreenActive()?'minimize':'maximize'),'icon-btn fullscreen-btn');
+const header=()=>`<header class="app-head"><div class="row app-brand">${logo(40)}<strong>DuoRitm</strong></div><div class="row header-actions">${fullscreenButton()}${button('settings',icon('settings'),'icon-btn')}${button('info',icon('info'),'icon-btn')}</div></header>`;
 const tabs=()=>`<nav class="nav" aria-label="${T('Əsas naviqasiya','Main navigation','Главная навигация')}">${[['home',T('Ana ekran','Home','Главная')],['insights',T('Statistika','Insights','Аналитика')],['history',T('Tarixçə','History','История')],['settings',T('Parametrlər','Settings','Настройки')]].map(([a,label])=>button(a,icon(a)+'<span>'+label+'</span>',screen===a?'selected':'')).join('')}</nav>`;
 function consent(){return `<div class="consent-hero center">${logo(90)}<h1>DuoRitm</h1><div class="consent-title">18+</div><p>${T('Yalnız yetkin partnyorlar üçün. İstifadə qarşılıqlı razılığa əsaslanır.','For adult partners only. Every activity requires mutual consent.','Только для совершеннолетних партнёров. Необходимо взаимное согласие.')}</p></div>${langs()}<div class="card" style="margin-top:12px"><p class="muted">${T('Bu oyun seans qeydlərini və parametrləri brauzerin lokal yaddaşına yazır. Oyun kodunda xarici serverə göndərmə, hesab, reklam və analitika yoxdur.','This game stores session notes and settings in browser local storage. The game code has no external data upload, accounts, advertising or analytics.','Игра сохраняет записи и настройки в локальном хранилище браузера. Код игры не передаёт данные на внешние серверы и не содержит аккаунтов, рекламы или аналитики.')}</p><label class="check"><input type="checkbox" data-field="consent" ${checked?'checked':''}>${T('18 yaşım və ya daha çoxdur. Şərtləri qəbul edirəm.','I am at least 18 and accept the terms.','Мне не менее 18 лет, я принимаю условия.')}</label></div>${button('accept',T('Davam et','Continue','Продолжить'),'primary full','',!checked)}<div style="margin-top:8px">${button('info','ⓘ '+T('Ətraflı məlumat','More information','Подробнее'),'full')}</div>`}
 function lastCard(){let s=db.history[0],v=stats(s);return `<div class="card last-session"><div class="row"><h3 class="flex">${T('Son seans','Last session','Последняя сессия')}</h3><span class="muted">${s?date(s.endedAt):'—'}</span></div><div class="row"><div class="stat"><div class="number">${s?v.f:'—'}</div><div class="fine">${f()}</div></div><div class="stat"><div class="number blue">${s?v.m:'—'}</div><div class="fine">${m()}</div></div><div class="stat"><div class="number gold" style="font-size:21px">${s?fmt(v.d):'—'}</div><div class="fine">${T('Aktiv vaxt','Active time','Активное время')}</div></div></div>${s?'<div style="margin-top:8px">'+button('insights',T('Müqayisəli analiz','Session insights','Анализ сессии'),'full')+'</div>':''}</div>`}
@@ -92,6 +97,35 @@ function game(){
 }
 function offer(){return `<div class="center"><span class="badge">${cat(selected)}</span><h2 style="margin:12px 0">${esc(name(selected))}</h2>${art(selected)}<p class="muted">${esc(desc(selected))}</p><p class="muted">${paceName(pace)} · ${bpm(pace)} BPM ${goal?' · ⏱ '+fmt(goal):''}</p>${goal?`<p class="muted">${held?T('Gözləmədə','On hold','Ожидание'):T('Avtomatik başlanğıc: 3 saniyə','Automatic start: 3 seconds','Автозапуск: 3 секунды')}</p>${button('hold',T('Gözlə','Hold','Подождать'),'full','',held)}`:''}<div style="margin-top:7px">${button('begin','▶ '+T('Başla','Start','Начать'),'full primary')}</div><div class="grid" style="margin-top:8px">${button('skip',T('Keç','Skip','Пропустить'))}${button('end',T('Bitir','End','Завершить'),'danger')}</div></div>`}
 function confirmBox(){let h={end:T('Seansı bitirmək?','End this session?','Завершить сессию?'),reset:T('Bütün məlumatları silmək?','Delete all data?','Удалить все данные?'),clearhistory:T('Tarixçəni silmək?','Clear history?','Очистить историю?')}[modal];return `<h2>${h}</h2><p class="muted">${modal==='end'?T('Cari qeydlər saxlanacaq.','Current records will be saved.','Текущие записи сохранятся.'):T('Bu əməliyyat geri qaytarıla bilməz.','This cannot be undone.','Это действие нельзя отменить.')}</p><div class="grid">${button('close',T('Ləğv et','Cancel','Отмена'))}${button('confirm',T('Təsdiqlə','Confirm','Подтвердить'),'danger')}</div>`}
+function updateFullscreenButtons(){
+ for(const b of root.querySelectorAll('.fullscreen-btn')){
+  b.innerHTML=icon(fullscreenActive()?'minimize':'maximize');
+  b.setAttribute('aria-label',fullscreenLabel());
+  b.setAttribute('title',fullscreenLabel());
+  b.setAttribute('aria-pressed',String(fullscreenActive()));
+ }
+}
+function fullscreenNotice(message){
+ root.querySelector('.fullscreen-notice')?.remove();
+ const n=document.createElement('div');n.className='fullscreen-notice';n.setAttribute('role','status');
+ const text=document.createElement('span');text.textContent=message;
+ const close=document.createElement('button');close.type='button';close.className='fullscreen-notice-close';close.textContent='×';close.setAttribute('aria-label',T('Bağla','Close','Закрыть'));
+ close.addEventListener('click',()=>n.remove());n.append(text,close);root.append(n);setTimeout(()=>n.remove(),10000);
+}
+function toggleFullscreen(){
+ const el=document.documentElement,exit=document.exitFullscreen||document.webkitExitFullscreen,request=el?.requestFullscreen||el?.webkitRequestFullscreen;
+ const unavailable=()=>fullscreenNotice(T('Bu brauzerdə tam ekran mümkün deyil. Safari-də Paylaş → Ana ekrana əlavə et; digər mobil brauzerlərdə menyudan tətbiqi quraşdır və ya ana ekrana əlavə et.','Fullscreen is unavailable in this browser. In Safari, use Share → Add to Home Screen; on other mobile browsers, look for Install or Add to Home Screen.','Полноэкранный режим недоступен в этом браузере. В Safari: Поделиться → На экран «Домой»; в других мобильных браузерах — установка или добавление на главный экран.'));
+ try{
+  if(fullscreenActive()){
+   if(!exit){unavailable();return}
+   Promise.resolve(exit.call(document)).then(updateFullscreenButtons).catch(unavailable);
+  }else if(request){
+   Promise.resolve(request.call(el)).then(updateFullscreenButtons).catch(unavailable);
+  }else unavailable();
+ }catch{unavailable()}
+}
+document.addEventListener('fullscreenchange',updateFullscreenButtons);
+document.addEventListener('webkitfullscreenchange',updateFullscreenButtons);
 let lastRenderScreen='';
 function render(){
  const active=accepted&&screen==='game';
@@ -99,7 +133,7 @@ function render(){
  const oldScroll=root.querySelector('.app-main')?.scrollTop||0;
  document.body.classList.toggle('active-session',active);
  document.body.classList.toggle('app-ready',true);
- let h=accepted?(active?`<header class="app-head"><div class="row app-brand">${logo(32)}<strong>DuoRitm</strong></div><span class="badge">${db.active?.mode==='auto'?T('Avtomatik','Auto','Авто'):T('Əl ilə','Manual','Ручной')}</span></header>`:header()):'';
+ let h=accepted?(active?`<header class="app-head"><div class="row app-brand">${logo(32)}<strong>DuoRitm</strong></div><div class="row header-actions"><span class="badge">${db.active?.mode==='auto'?T('Avtomatik','Auto','Авто'):T('Əl ilə','Manual','Ручной')}</span>${fullscreenButton()}</div></header>`:header()):'<div class="fullscreen-floating">'+fullscreenButton()+'</div>';
  let content=!accepted?consent():({home,settings,insights,history,game})[screen]();
  let popup=modal==='info'?guide():modal?confirmBox():active&&phase==='offer'?offer():'';
  document.body.classList.toggle('app-modal-open',!!popup);
@@ -109,13 +143,15 @@ function render(){
  if(main&&lastRenderScreen===state)main.scrollTop=oldScroll;
  lastRenderScreen=state;
  for(const b of root.querySelectorAll('.nav button'))if(b.dataset.action===screen)b.setAttribute('aria-current','page');
- for(const b of root.querySelectorAll('.icon-btn'))b.setAttribute('aria-label',b.dataset.action==='settings'?T('Parametrlər','Settings','Настройки'):b.dataset.action==='sound'?T('Ritm səsi','Rhythm sound','Звук ритма'):T('Məlumat','Information','Информация'));
+ for(const b of root.querySelectorAll('.icon-btn'))if(b.dataset.action!=='fullscreen')b.setAttribute('aria-label',b.dataset.action==='settings'?T('Parametrlər','Settings','Настройки'):b.dataset.action==='sound'?T('Ritm səsi','Rhythm sound','Звук ритма'):T('Məlumat','Information','Информация'));
+ updateFullscreenButtons();
 }
 function tick(){if(screen!=='game'||phase!=='run')return;let s=segment(),d=duration(s),t=root.querySelector('#timer'),p=root.querySelector('#progress'),st=root.querySelector('#session-time');if(t)t.textContent=fmt(goal?Math.max(0,goal-d):d);if(p)p.style.width=(goal?Math.max(0,100-d/goal*100):d%60000/600)+'%';if(st)st.textContent=fmt(stats(db.active).d);if(goal&&d>=goal&&!s.pauseAt&&!modal){closeSeg();persist();spin()}}
 root.addEventListener('click',e=>{
  const b=e.target.closest('[data-action]');if(!b||b.disabled)return;let a=b.dataset.action,v=b.dataset.value;
+ if(a==='fullscreen'){toggleFullscreen();return}
  if(['home','settings','insights','history'].includes(a)&&!db.active){screen=a;modal='';render();root.scrollIntoView?.({block:'start'});return}
- if(a==='language'){if(!['az','en','ru'].includes(v))return;location.href=base+(v==='az'?'index.html':v+'/index.html');return}
+ if(a==='language'){if(!['az','en','ru'].includes(v))return;const target=base+(v==='az'?'':v+'/');location.href=location.protocol==='file:'?target+'index.html':target||'./';return}
  if(a==='info'){modal='info';render();return}
  if(a==='website'){modal='';render();document.getElementById('web-info')?.scrollIntoView?.({behavior:'smooth',block:'start'});return}
  if(a==='accept'&&checked){accepted=true;try{localStorage.setItem(CONSENT,'true')}catch{ok=false}save();render();return}
