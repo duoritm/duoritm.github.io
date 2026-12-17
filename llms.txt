@@ -1,0 +1,15 @@
+# DuoRitm
+
+> Free, consent-based 18+ couples game with a neutral illustrated catalog, wheel, timer, rhythm and locally stored session notes.
+
+## Public pages
+- [AZ](./): game, features, guide, privacy, FAQs and catalog.
+- [EN](./en/): game, features, guide, privacy, FAQs and catalog.
+- [RU](./ru/): game, features, guide, privacy, FAQs and catalog.
+
+## Facts
+- Languages: Azerbaijani, English, Russian.
+- No account, payment, external analytics or session-data upload in the app code.
+- Base entries and modern variants; non-graphic illustrations, not a historical Kama Sutra list.
+- Comparisons are informational, not clinical.
+- CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
